@@ -1,45 +1,84 @@
-// Junior & Senior event lists
-const juniorEvents = [
-    {name: "Red Light Green Light", info: "Players move only when allowed. Move during red, you're out."},
-    {name: "Honeycomb", info: "Carve the shape without breaking the cookie."},
-    {name: "Marbles", info: "Win by guessing or strategizing to collect marbles."}
-];
+// Countdown Timer
+function updateCountdown() {
+    const eventDate = new Date('2025-03-15T09:00:00').getTime();
+    const now = new Date().getTime();
+    const distance = eventDate - now;
 
-const seniorEvents = [
-    {name: "Glass Bridge", info: "Choose steps wisely to cross the bridge safely."},
-    {name: "Tug of War", info: "Team strategy & timing decides survival."},
-    {name: "Trivia Showdown", info: "Answer fast—incorrect answers eliminate you."}
-];
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-const classSelect = document.getElementById("class");
-const eventSection = document.getElementById("eventSection");
-const gamesContainer = document.getElementById("gamesContainer");
+    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
 
-// Show correct events based on class
-classSelect.addEventListener("change", () => {
-    const classVal = classSelect.value;
-    if (!classVal) {
-        eventSection.classList.add("hidden");
-        return;
+    if (distance < 0) {
+        clearInterval(countdownTimer);
+        document.querySelector('.countdown').innerHTML = '<h3>EVENT IN PROGRESS!</h3>';
     }
+}
 
-    eventSection.classList.remove("hidden");
-    gamesContainer.innerHTML = "";
+const countdownTimer = setInterval(updateCountdown, 1000);
+updateCountdown();
 
-    const events = (classVal >= 6 && classVal <= 8) ? juniorEvents : seniorEvents;
+// Mobile Navigation
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
 
-    events.forEach(event => {
-        gamesContainer.innerHTML += `
-        <div class="card">
-            <input type="radio" name="game" value="${event.name}" required />
-            <span>${event.name}</span>
-            <button type="button" class="view-btn" onclick="alert('${event.info}')">View</button>
-        </div>`;
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+}
+
+// Close mobile menu when clicking links
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
     });
 });
 
-// Submit placeholder
-document.getElementById("regForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    alert("Registration Submitted Successfully!");
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
 });
+
+// Add floating animation to shapes
+document.addEventListener('mousemove', (e) => {
+    const shapes = document.querySelectorAll('.shape');
+    const mouseX = e.clientX / window.innerWidth;
+    const mouseY = e.clientY / window.innerHeight;
+    
+    shapes.forEach((shape, index) => {
+        const speed = (index + 1) * 0.5;
+        const x = (mouseX * speed * 100) - 50;
+        const y = (mouseY * speed * 100) - 50;
+        
+        shape.style.transform = `translate(${x}px, ${y}px) rotate(${x}deg)`;
+    });
+});
+
+
+    // Enable audio only after user clicks somewhere
+    let audioEnabled = false;
+    
+    document.addEventListener('click', function() {
+        if (!audioEnabled && video) {
+            video.muted = false;
+            audioEnabled = true;
+            console.log('Audio enabled by user interaction');
+        }
+    });

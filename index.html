@@ -1,41 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AURA 25 – Registration</title>
-<link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayasadan Agarwal Vidyalaya - Squid Game Edition</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="container">
-    <h1>Your School Name</h1>
-    <h2>AURA 25 – Squid Game Edition</h2>
-
-    <form id="regForm">
-        <label>Student Name</label>
-        <input type="text" id="name" required />
-
-        <label>Class</label>
-        <select id="class" required>
-            <option value="">Select Class</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
-            <option>9</option>
-            <option>10</option>
-            <option>11</option>
-        </select>
-
-        <div id="eventSection" class="hidden">
-            <label>Available Games</label>
-            <div id="gamesContainer"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                DAYASADAN AGARWAL VIDYALAYA
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="registration.html" class="nav-link">Registration</a></li>
+                <li class="nav-item"><a href="rules.html" class="nav-link">Rules</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
         </div>
+    </nav>
 
-        <button type="submit">Submit Registration</button>
-    </form>
-</div>
+    <section class="hero">
+        <div class="video-container">
+            <!-- OPTION 1: Video without audio (RECOMMENDED) -->
+            <video autoplay muted loop playsinline id="teaserVideo">
+                <source src="teaser-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <!-- OPTION 2: Audio toggle button -->
+            <button id="audioToggle" class="audio-toggle">
+                🔊 Sound Off
+            </button>
+            
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">DAYASADAN AGARWAL VIDYALAYA</h1>
+            <p class="hero-subtitle">SQUID GAME EDITION 2025</p>
+            <p class="hero-text">Do you have what it takes to survive the challenges?</p>
+            
+            <div class="countdown-container">
+                <h3>EVENT STARTS IN</h3>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <span>DAYS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <span>HOURS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <span>MINUTES</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <span>SECONDS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="registration.html" class="cta-button">REGISTER NOW</a>
+        </div>
+    </section>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Video initialization
+        const video = document.getElementById('teaserVideo');
+        const audioToggle = document.getElementById('audioToggle');
+        
+        if (video) {
+            // First, try to play muted (this always works)
+            video.muted = true;
+            video.play().catch(error => {
+                console.log('Video autoplay prevented:', error);
+                
+                // Show play button
+                const playButton = document.createElement('button');
+                playButton.textContent = 'Play Video';
+                playButton.className = 'play-fallback-btn';
+                playButton.addEventListener('click', () => {
+                    video.play();
+                    playButton.remove();
+                });
+                document.querySelector('.video-container').appendChild(playButton);
+            });
+
+            // Audio toggle functionality
+            if (audioToggle) {
+                audioToggle.addEventListener('click', function() {
+                    video.muted = !video.muted;
+                    this.textContent = video.muted ? '🔇 Sound Off' : '🔊 Sound On';
+                    this.classList.toggle('sound-on', !video.muted);
+                    
+                    // If unmuting for the first time, try to play with sound
+                    if (!video.muted) {
+                        video.play().catch(e => {
+                            console.log('Cannot play with sound:', e);
+                            video.muted = true;
+                            this.textContent = '🔇 Sound Blocked';
+                        });
+                    }
+                });
+            }
+
+            // Debug info
+            video.addEventListener('loadeddata', function() {
+                console.log('Video loaded - Duration:', video.duration, 'Muted:', video.muted);
+            });
+            
+            video.addEventListener('error', function(e) {
+                console.log('Video error:', e);
+            });
+        }
+    </script>
 </body>
 </html>

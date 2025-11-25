@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - AURA 25</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="circle"></span>
+                <span class="triangle"></span>
+                <span class="square"></span>
+                AURA 25
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="registration.html" class="nav-link">Registration</a></li>
+                <li class="nav-item"><a href="rules.html" class="nav-link">Rules</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h1 class="glitch" data-text="CONTACT US">CONTACT US</h1>
+            <p>Get in touch with the game masters</p>
+        </div>
+    </section>
+
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Event Organizers</h2>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">👑</div>
+                        <div class="contact-details">
+                            <h3>Head Coordinator</h3>
+                            <p>Mr. David Chen</p>
+                            <p class="contact-email">d.chen@school.edu</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">🎮</div>
+                        <div class="contact-details">
+                            <h3>Game Masters</h3>
+                            <p>Sarah Johnson & Alex Rodriguez</p>
+                            <p class="contact-email">games.aura@school.edu</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📋</div>
+                        <div class="contact-details">
+                            <h3>Registration Help</h3>
+                            <p>Student Support Team</p>
+                            <p class="contact-email">register.aura@school.edu</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">🏫</div>
+                        <div class="contact-details">
+                            <h3>School Office</h3>
+                            <p>Main Administration</p>
+                            <p class="contact-email">office@school.edu</p>
+                            <p class="contact-phone">(555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2>Send us a Message</h2>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select Topic</option>
+                                <option value="registration">Registration Help</option>
+                                <option value="rules">Game Rules Question</option>
+                                <option value="volunteer">Volunteer Inquiry</option>
+                                <option value="sponsor">Sponsorship</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">SEND MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h2>Event Location</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-overlay">
+                            <h3>School Main Campus</h3>
+                            <p>📍 123 Education Boulevard</p>
+                            <p>🏫 Main Sports Complex & Field</p>
+                            <p>⏰ March 15, 2025 | 9:00 AM - 4:00 PM</p>
+                        </div>
+                        <!-- In real implementation, replace with Google Maps embed -->
+                        <div class="map-image">
+                            <p>Google Maps would be embedded here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4>What should I wear?</h4>
+                        <p>Comfortable sports clothing and sneakers. School PE uniform is recommended.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Can I participate in multiple games?</h4>
+                        <p>No, each student registers for one main game to ensure fair participation.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>What if it rains?</h4>
+                        <p>The event will move to indoor facilities. Follow announcements on event day.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Are there prizes?</h4>
+                        <p>Yes! Winners receive medals, certificates, and special school recognition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Form submission handling
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && subject && message) {
+                // In real implementation, this would send to a server
+                alert('Message sent! We\'ll get back to you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Add hover effects to contact cards
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 10px 25px var(--red-glow)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

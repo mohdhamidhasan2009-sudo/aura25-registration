@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Rules - AURA 25</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="circle"></span>
+                <span class="triangle"></span>
+                <span class="square"></span>
+                AURA 25
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="registration.html" class="nav-link">Registration</a></li>
+                <li class="nav-item"><a href="rules.html" class="nav-link active">Rules</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="rules-hero">
+        <div class="container">
+            <h1 class="glitch" data-text="GAME RULES">GAME RULES</h1>
+            <p>Know the games. Survive the challenges.</p>
+        </div>
+    </section>
+
+    <section class="rules-content">
+        <div class="container">
+            <div class="rules-tabs">
+                <button class="tab-button active" onclick="openTab('junior')">JUNIOR DIVISION</button>
+                <button class="tab-button" onclick="openTab('senior')">SENIOR DIVISION</button>
+            </div>
+
+            <div id="junior" class="tab-content active">
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🔴</div>
+                        <h3>Red Light, Green Light</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Players must reach the finish line while the doll says 'Green Light'. When the doll says 'Red Light' and turns around, players must freeze completely.</p>
+                            <h4>Elimination:</h4>
+                            <p>Any player caught moving during 'Red Light' is immediately eliminated.</p>
+                            <h4>Winning:</h4>
+                            <p>First player to cross the finish line wins immunity for next round.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-icon">🍯</div>
+                        <h3>Dalgona Challenge</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Each player receives a honeycomb candy with a stamped shape (circle, triangle, star, or umbrella).</p>
+                            <h4>Tools:</h4>
+                            <p>Only provided needle tool allowed. No additional tools or help.</p>
+                            <h4>Winning:</h4>
+                            <p>Successfully carve out the shape without breaking the candy within 10 minutes.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-icon">🪢</div>
+                        <h3>Tug of War</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Teams of 5 compete against each other on a platform above safety nets.</p>
+                            <h4>Strategy:</h4>
+                            <p>Teams must work together to pull opponents across the center line.</p>
+                            <h4>Winning:</h4>
+                            <p>Entire opposing team must be pulled across the center line to win.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="senior" class="tab-content">
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🌉</div>
+                        <h3>Glass Bridge</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Players must cross a bridge with 18 pairs of glass panels suspended high above.</p>
+                            <h4>The Challenge:</h4>
+                            <p>One panel in each pair is tempered glass (safe), the other is normal glass (will break).</p>
+                            <h4>Strategy:</h4>
+                            <p>Players take turns choosing panels. Observe carefully and remember patterns.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-icon">🔵</div>
+                        <h3>Marbles</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Players are randomly paired and each receives 10 marbles of different colors.</p>
+                            <h4>Games:</h4>
+                            <p>Various marble games available - throwing to target, guessing games, or strategic challenges.</p>
+                            <h4>Winning:</h4>
+                            <p>Win all 10 marbles from your partner within 30 minutes using any game of mutual agreement.</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-icon">🦑</div>
+                        <h3>Squid Game</h3>
+                        <div class="rule-details">
+                            <h4>How to Play:</h4>
+                            <p>Final game played on a squid-shaped court. Attackers try to reach the squid's head.</p>
+                            <h4>Roles:</h4>
+                            <p>Attackers start from tail, Defenders protect the head area.</p>
+                            <h4>Winning:</h4>
+                            <p>Attackers win by reaching the head. Defenders win by pushing all attackers out of bounds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="general-rules">
+        <div class="container">
+            <h2>General Rules & Safety</h2>
+            <div class="safety-grid">
+                <div class="safety-card">
+                    <h4>🏆 Sportsmanship</h4>
+                    <p>Respect all players, organizers, and decisions. Poor sportsmanship leads to immediate disqualification.</p>
+                </div>
+                <div class="safety-card">
+                    <h4>⏰ Punctuality</h4>
+                    <p>Arrive 15 minutes before your scheduled game time. Late arrivals may be disqualified.</p>
+                </div>
+                <div class="safety-card">
+                    <h4>📋 Eligibility</h4>
+                    <p>Open to registered students only. School ID required for participation.</p>
+                </div>
+                <div class="safety-card">
+                    <h4>🚫 No Cheating</h4>
+                    <p>Any form of cheating results in immediate elimination from all games.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        function openTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Add scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const ruleCards = document.querySelectorAll('.rule-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease forwards';
+                        entry.target.style.opacity = '1';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            ruleCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

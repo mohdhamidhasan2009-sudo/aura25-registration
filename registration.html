@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - AURA 25</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="circle"></span>
+                <span class="triangle"></span>
+                <span class="square"></span>
+                AURA 25
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="registration.html" class="nav-link active">Registration</a></li>
+                <li class="nav-item"><a href="rules.html" class="nav-link">Rules</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="registration-hero">
+        <div class="container">
+            <h1 class="glitch" data-text="REGISTRATION">REGISTRATION</h1>
+            <p>Join the games. Only one can win.</p>
+        </div>
+    </section>
+
+    <section class="registration-form">
+        <div class="container">
+            <form id="registrationForm" action="YOUR_GOOGLE_FORM_ACTION_URL" method="POST">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" name="entry.123456789" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentClass">Class</label>
+                    <select id="studentClass" name="entry.987654321" required>
+                        <option value="">Select Class</option>
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                    </select>
+                </div>
+
+                <div id="segmentDisplay" class="segment-display">
+                    <div class="segment junior hidden">
+                        <h3>JUNIOR DIVISION (Grades 6-8)</h3>
+                    </div>
+                    <div class="segment senior hidden">
+                        <h3>SENIOR DIVISION (Grades 9-11)</h3>
+                    </div>
+                </div>
+
+                <div id="gamesContainer" class="games-container">
+                    <!-- Games will be dynamically loaded here -->
+                </div>
+
+                <button type="submit" class="submit-button">SUBMIT REGISTRATION</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Game Rules Modal -->
+    <div id="rulesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalGameTitle">Game Rules</h2>
+            <div id="modalGameRules"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="registration.js"></script>
+</body>
+</html>
